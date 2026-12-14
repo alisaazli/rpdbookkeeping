@@ -50,7 +50,7 @@
  .report-table{overflow:visible}
  .report-table table{min-width:0}
 }
-/* Build 0.4.13: iOS date controls must respect the card's inner width. */
+/* Build 0.4.14: iOS date controls must respect the card's inner width. */
 .report-panel,.report-controls,.report-filters,.report-filters>.field{box-sizing:border-box;min-width:0;max-width:100%}
 .report-filters>.field{width:100%}
 .report-filters .field>input[type="date"],
@@ -86,7 +86,7 @@
 
 .diagnostic-json{white-space:pre-wrap;overflow-wrap:anywhere;max-height:48vh;overflow:auto;background:var(--surface-2,var(--surface));border:1px solid var(--line);border-radius:10px;padding:12px;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
 
-/* Build 0.4.13 — isolated, flow-based print document. No fixed overlays. */
+/* Build 0.4.14 — isolated, flow-based print document. No fixed overlays. */
 @media print{
  @page{size:A4 portrait;margin:11mm}
  html,body{width:auto!important;height:auto!important;margin:0!important;padding:0!important;background:#fff!important;color:#111!important;overflow:visible!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -122,7 +122,7 @@
 </head>
 <body>
 <div class="app">
-<header class="topbar"><div class="brand"><div class="brandmark"><img src="rpd-logo-approved.jpeg" alt="RPD Hub app icon"></div><div><h1>RPD Hub</h1><p>RPD MANAGEMENT SYSTEM</p></div></div><div class="top-actions"><span class="smalltext" style="color:#D7E5F2">BUILD 0.4.13 · PROTOTYPE</span><button class="btn" id="themeBtn">◐ <span>Theme</span></button><button class="btn" id="backupBtn">⇩ <span>Backup</span></button></div></header>
+<header class="topbar"><div class="brand"><div class="brandmark"><img src="rpd-logo-approved.jpeg" alt="RPD Hub app icon"></div><div><h1>RPD Hub</h1><p>RPD MANAGEMENT SYSTEM</p></div></div><div class="top-actions"><span class="smalltext" style="color:#D7E5F2">BUILD 0.4.14 · PROTOTYPE</span><button class="btn" id="themeBtn">◐ <span>Theme</span></button><button class="btn" id="backupBtn">⇩ <span>Backup</span></button></div></header>
 <div class="layout">
 <aside><div class="nav-label">WORKSPACE</div><button class="navbtn active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button><button class="navbtn" data-page="add"><span class="ico">＋</span>Add Transaction</button><button class="navbtn" data-page="history"><span class="ico">▤</span>Transaction History</button><button class="navbtn" data-page="approvals"><span class="ico">◷</span>Approvals <span id="approvalCount" class="badgecount"></span></button><button class="navbtn" data-page="drafts"><span class="ico">▧</span>Drafts</button><div class="nav-label">RESIDENT MANAGEMENT</div><button class="navbtn" data-page="residents"><span class="ico">♙</span>Residents</button><button class="navbtn" data-page="admissions"><span class="ico">▣</span>Admissions</button><div class="nav-label">MANAGEMENT</div><button class="navbtn" data-page="categories"><span class="ico">◇</span>Categories</button><button class="navbtn" data-page="rules"><span class="ico">⌁</span>Learning Rules</button><button class="navbtn" data-page="reports"><span class="ico">▥</span>Reports</button><button class="navbtn" data-page="trash"><span class="ico">♲</span>Trash</button><button class="navbtn" data-page="audit"><span class="ico">≡</span>Audit Trail</button><button class="navbtn" data-page="settings"><span class="ico">⚙</span>Settings</button></aside>
 <main id="main"></main>
@@ -455,7 +455,7 @@ function settingsPage(){return `${header("Settings","Profile, app preferences, o
 function saveSettings(){state.settings.ownerName=document.getElementById("ownerName").value.trim()||"Owner";state.settings.role=document.getElementById("role").value;state.settings.theme=document.getElementById("theme").value;document.documentElement.dataset.theme=state.settings.theme;save();log("PROFILE_SETTINGS_UPDATED","profile");alert("Preferences saved.")}
 function saveOpening(){let m=document.getElementById("openingMonth").value,v=Number(document.getElementById("openingAmount").value);if(!m||!Number.isFinite(v))return alert("Enter a month and opening balance.");state.openingBalances[m]=v;log("OPENING_BALANCE_ADJUSTED",m,money(v));alert("Opening balance saved.");render()}
 function saveSupabaseConfig(){localStorage.setItem("rpd_sb_url",document.getElementById("sbUrl").value.trim());localStorage.setItem("rpd_sb_key",document.getElementById("sbKey").value.trim());alert("Connection details saved locally. Database connection is not active until Supabase setup is completed.");}
-/* Build 0.4.13: admission diagnosis and supporting documents (files kept in IndexedDB) */
+/* Build 0.4.14: admission diagnosis and supporting documents (files kept in IndexedDB) */
 const DOC_MAX=10*1024*1024;
 function docsDB(){return new Promise((ok,no)=>{const q=indexedDB.open("rpd_hub_documents",1);q.onupgradeneeded=()=>q.result.createObjectStore("docs",{keyPath:"id"});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}
 async function docsRun(mode,work){const db=await docsDB();return new Promise((ok,no)=>{const tx=db.transaction("docs",mode),req=work(tx.objectStore("docs"));tx.oncomplete=()=>{db.close();ok(req&&req.result)};tx.onerror=tx.onabort=()=>{db.close();no(tx.error)}})}
@@ -555,5 +555,9 @@ document.documentElement.dataset.theme=state.settings.theme||"light";
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e});
 if("serviceWorker"in navigator&&location.protocol!=="file:")window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(console.warn));
 render();
+
+/* 0.4.14: deposits already marked paid (current admissions) go into Cash In by themselves, once */
+function autoDeposits(){if((state.settings.role||'Owner')!=='Owner')return;let done=0;for(const a of state.admissions){if(a.depositStatus!=='paid'||a.depositTransactionId||a.status==='discharged')continue;const manual=[...state.transactions,...state.trash].some(t=>t.type==='in'&&!t.depositAdmissionId&&String(t.categoryName).toUpperCase()==='DEPOSIT'&&Number(t.amount)===Number(a.depositAmount)&&t.date===a.paymentDate);if(manual)continue;postDeposit(a);done++}if(done)render()}
+autoDeposits();
 </script>
 </body></html>

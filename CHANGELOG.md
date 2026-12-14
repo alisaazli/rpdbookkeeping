@@ -64,3 +64,6 @@
 
 ## Build 0.4.13
 - Monthly fee payments create a Cash In (category YURAN PELATIH), once per month per admission. Deposit form can record the first month fee at the same time.
+
+## Build 0.4.14
+- Paid deposits of current admissions are recorded as Cash In automatically when the app opens.
