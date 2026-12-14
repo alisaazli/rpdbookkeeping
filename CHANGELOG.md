@@ -57,3 +57,10 @@
 
 ## Build 0.4.11
 - Admission diagnosis and multiple supporting documents; backup/restore includes documents.
+
+## Build 0.4.12
+- Deposit payment now creates a Cash In (category DEPOSIT). Earlier paid deposits can be recorded once from Admission Details.
+- Service worker loads the newest files when online.
+
+## Build 0.4.13
+- Monthly fee payments create a Cash In (category YURAN PELATIH), once per month per admission. Deposit form can record the first month fee at the same time.
