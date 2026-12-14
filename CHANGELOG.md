@@ -67,3 +67,12 @@
 
 ## Build 0.4.14
 - Paid deposits of current admissions are recorded as Cash In automatically when the app opens.
+
+## Build 0.4.15
+- Category filled from everyday words; refund wording and records name the next of kin; date box, History, chart legend and PDF layout fixes.
+
+## Build 0.4.16
+- Coloured Dashboard cards (Fresh theme).
+
+## Build 0.4.17
+- Home Screen icon without the inner border and shadow.
