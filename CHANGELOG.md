@@ -54,3 +54,6 @@
 - Added an isolated, normal-flow A4 print document with explicit page groups, repeated letterhead and table headings.
 - Strengthened iOS Reports date picker and select sizing with border-box constraints.
 - Preserved original app/letterhead assets and localStorage key `rpd_bookkeeping_v2`.
+
+## Build 0.4.11
+- Admission diagnosis and multiple supporting documents; backup/restore includes documents.

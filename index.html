@@ -50,7 +50,7 @@
  .report-table{overflow:visible}
  .report-table table{min-width:0}
 }
-/* Build 0.4.10: iOS date controls must respect the card's inner width. */
+/* Build 0.4.11: iOS date controls must respect the card's inner width. */
 .report-panel,.report-controls,.report-filters,.report-filters>.field{box-sizing:border-box;min-width:0;max-width:100%}
 .report-filters>.field{width:100%}
 .report-filters .field>input[type="date"],
@@ -86,7 +86,7 @@
 
 .diagnostic-json{white-space:pre-wrap;overflow-wrap:anywhere;max-height:48vh;overflow:auto;background:var(--surface-2,var(--surface));border:1px solid var(--line);border-radius:10px;padding:12px;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
 
-/* Build 0.4.10 — isolated, flow-based print document. No fixed overlays. */
+/* Build 0.4.11 — isolated, flow-based print document. No fixed overlays. */
 @media print{
  @page{size:A4 portrait;margin:11mm}
  html,body{width:auto!important;height:auto!important;margin:0!important;padding:0!important;background:#fff!important;color:#111!important;overflow:visible!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -122,7 +122,7 @@
 </head>
 <body>
 <div class="app">
-<header class="topbar"><div class="brand"><div class="brandmark"><img src="rpd-logo-approved.jpeg" alt="RPD Hub app icon"></div><div><h1>RPD Hub</h1><p>RPD MANAGEMENT SYSTEM</p></div></div><div class="top-actions"><span class="smalltext" style="color:#D7E5F2">BUILD 0.4.10 · PROTOTYPE</span><button class="btn" id="themeBtn">◐ <span>Theme</span></button><button class="btn" id="backupBtn">⇩ <span>Backup</span></button></div></header>
+<header class="topbar"><div class="brand"><div class="brandmark"><img src="rpd-logo-approved.jpeg" alt="RPD Hub app icon"></div><div><h1>RPD Hub</h1><p>RPD MANAGEMENT SYSTEM</p></div></div><div class="top-actions"><span class="smalltext" style="color:#D7E5F2">BUILD 0.4.11 · PROTOTYPE</span><button class="btn" id="themeBtn">◐ <span>Theme</span></button><button class="btn" id="backupBtn">⇩ <span>Backup</span></button></div></header>
 <div class="layout">
 <aside><div class="nav-label">WORKSPACE</div><button class="navbtn active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button><button class="navbtn" data-page="add"><span class="ico">＋</span>Add Transaction</button><button class="navbtn" data-page="history"><span class="ico">▤</span>Transaction History</button><button class="navbtn" data-page="approvals"><span class="ico">◷</span>Approvals <span id="approvalCount" class="badgecount"></span></button><button class="navbtn" data-page="drafts"><span class="ico">▧</span>Drafts</button><div class="nav-label">RESIDENT MANAGEMENT</div><button class="navbtn" data-page="residents"><span class="ico">♙</span>Residents</button><button class="navbtn" data-page="admissions"><span class="ico">▣</span>Admissions</button><div class="nav-label">MANAGEMENT</div><button class="navbtn" data-page="categories"><span class="ico">◇</span>Categories</button><button class="navbtn" data-page="rules"><span class="ico">⌁</span>Learning Rules</button><button class="navbtn" data-page="reports"><span class="ico">▥</span>Reports</button><button class="navbtn" data-page="trash"><span class="ico">♲</span>Trash</button><button class="navbtn" data-page="audit"><span class="ico">≡</span>Audit Trail</button><button class="navbtn" data-page="settings"><span class="ico">⚙</span>Settings</button></aside>
 <main id="main"></main>
@@ -187,8 +187,8 @@ function openResidentForm(){openModal('Add Resident',`<form onsubmit="saveReside
 function saveResident(e){e.preventDefault();let fullName=document.getElementById('rName').value.trim();if(!fullName)return;let r={id:uid(),fullName,code:document.getElementById('rCode').value.trim(),ic:document.getElementById('rIC').value.trim(),dob:document.getElementById('rDOB').value,gender:document.getElementById('rGender').value,phone:document.getElementById('rPhone').value.trim(),address:document.getElementById('rAddress').value.trim(),kin:document.getElementById('rKin').value.trim(),kinPhone:document.getElementById('rKinPhone').value.trim(),notes:document.getElementById('rNotes').value.trim(),status:'registered',createdAt:new Date().toISOString()};state.residents.unshift(r);save();log('RESIDENT_CREATED',r.id,r.fullName);document.getElementById('modalBack').classList.remove('show');showPage('residents')}
 function viewResident(id){let r=state.residents.find(x=>x.id===id);if(!r)return;let admissions=state.admissions.filter(a=>a.residentId===id).sort((a,b)=>b.admissionDate.localeCompare(a.admissionDate));openModal('Resident Profile',`<h3>${esc(r.fullName)}</h3><p class="muted">${esc(r.code||'No resident code')} · ${esc(r.status)}</p><div class="grid2"><div><b>IC / Passport</b><p>${esc(r.ic||'—')}</p></div><div><b>Date of birth</b><p>${esc(r.dob||'—')}</p></div><div><b>Gender</b><p>${esc(r.gender||'—')}</p></div><div><b>Phone</b><p>${esc(r.phone||'—')}</p></div><div><b>Next of kin</b><p>${esc(r.kin||'—')} · ${esc(r.kinPhone||'')}</p></div><div><b>Address</b><p>${esc(r.address||'—')}</p></div></div><hr><b>Admission history (${admissions.length})</b>${admissions.length?admissions.map(a=>`<div class="panel" style="padding:12px;margin:10px 0"><p><b>${esc(a.admissionDate)}</b> · ${esc(a.status)}</p><p>Monthly fee ${money(a.monthlyFee||0)} · Deposit ${money(a.depositAmount||0)} (${esc(a.depositStatus||'pending')})</p><div class="actions"><button class="btn sm" onclick="viewAdmission('${a.id}')">View admission</button>${a.status==='active'?`<button class="btn sm danger" onclick="dischargeAdmission('${a.id}')">Discharge resident</button>`:''}</div></div>`).join(''):'<p class="muted">No admission records yet.</p>'}<button class="btn primary" onclick="document.getElementById('modalBack').classList.remove('show');openAdmissionForm('${r.id}')">＋ New Admission</button>`)}
 function admissionsPage(){let rows=state.admissions.slice().sort((a,b)=>b.admissionDate.localeCompare(a.admissionDate));let month=state.settings.admissionsMonth||monthNow();let monthEnd=month+'-31';let activeAtMonthEnd=new Set(state.admissions.filter(a=>a.status!=='pending'&&a.admissionDate<=monthEnd&&(!a.dischargeDate||a.dischargeDate>monthEnd)).map(a=>a.residentId)).size;return `${header('Admissions','Admission history, deposit status and activation',`<div class="actions"><label class="smalltext" for="admissionsMonth">Month</label><input id="admissionsMonth" type="month" value="${month}" onchange="state.settings.admissionsMonth=this.value;save();render()" style="border:1px solid var(--line);border-radius:10px;padding:9px;background:var(--surface);color:var(--ink)"><button class="btn primary" onclick="showPage('residents')">＋ Select Resident</button></div>`)}<div class="cards">${metric('Active Residents',activeAtMonthEnd,'●','Active at month end · '+month)}${metric('Pending',rows.filter(a=>a.status==='pending').length,'◷','Awaiting deposit payment')}${metric('Active Admissions',rows.filter(a=>a.status==='active').length,'●','Currently admitted')}${metric('Discharged',rows.filter(a=>a.status==='discharged').length,'↗','Completed stays')}</div><div class="panel">${rows.length?`<div class="tablewrap admissions-table"><table><tr><th>Resident</th><th>Admission Date</th><th>Deposit</th><th>Payment</th><th>Status</th><th>Action</th></tr>${rows.map(a=>{let r=state.residents.find(x=>x.id===a.residentId)||{};return `<tr><td><b>${esc(r.fullName||'Unknown')}</b></td><td>${esc(a.admissionDate)}</td><td>${money(a.depositAmount)}</td><td><span class="pill ${a.depositStatus==='paid'?'in':'pending'}">${esc(a.depositStatus||'pending')}</span></td><td><span class="pill ${a.status==='active'?'in':a.status==='discharged'?'draft':'pending'}">${esc(a.status)}</span></td><td><button class="btn sm" onclick="viewAdmission('${a.id}')">View</button>${a.status==='active'?`<button class="btn sm danger" onclick="dischargeAdmission('${a.id}')">Discharge</button>`:""}</td></tr>`}).join('')}</table></div>`:`<div class="empty">No admissions yet. Create a resident profile first, then add an admission.</div>`}</div><div class="notice warn">Admission activation requires the full deposit to be recorded as paid. This local prototype demonstrates the workflow; the database trigger will enforce the rule after Supabase integration.</div>`}
-function openAdmissionForm(residentId){let r=state.residents.find(x=>x.id===residentId);if(!r)return;openModal('New Admission — '+esc(r.fullName),`<form onsubmit="saveAdmission(event,'${residentId}')"><div class="grid2"><div class="field"><label>Admission date *</label><input id="aDate" type="date" value="${today()}" required></div><div class="field"><label>Monthly fee (RM) *</label><input id="aFee" type="number" min="0" step="0.01" required></div><div class="field"><label>Deposit amount (RM) *</label><input id="aDeposit" type="number" min="0.01" step="0.01" required></div><div class="field"><label>Payment reference (if paid)</label><input id="aRef"></div><div class="field full"><label>Admission notes</label><textarea id="aNotes" rows="2"></textarea></div></div><div class="notice">New admission starts as PENDING. Record full deposit payment before activating the admission.</div><button class="btn primary" type="submit">Create Pending Admission</button></form>`)}
-function saveAdmission(e,residentId){e.preventDefault();let amount=Number(document.getElementById('aDeposit').value),fee=Number(document.getElementById('aFee').value);if(!(amount>0)||!(fee>=0))return alert('Enter a valid deposit and monthly fee.');let a={id:uid(),residentId,admissionDate:document.getElementById('aDate').value,monthlyFee:fee,depositAmount:amount,depositStatus:'pending',depositReference:document.getElementById('aRef').value.trim(),notes:document.getElementById('aNotes').value.trim(),status:'pending',createdAt:new Date().toISOString()};state.admissions.unshift(a);let r=state.residents.find(x=>x.id===residentId);if(r)r.status='pending';save();log('ADMISSION_CREATED',a.id,r?.fullName||'');document.getElementById('modalBack').classList.remove('show');showPage('admissions')}
+function openAdmissionForm(residentId){let r=state.residents.find(x=>x.id===residentId);if(!r)return;openModal('New Admission — '+esc(r.fullName),`<form onsubmit="saveAdmission(event,'${residentId}')"><div class="grid2"><div class="field"><label>Admission date *</label><input id="aDate" type="date" value="${today()}" required></div><div class="field"><label>Monthly fee (RM) *</label><input id="aFee" type="number" min="0" step="0.01" required></div><div class="field"><label>Deposit amount (RM) *</label><input id="aDeposit" type="number" min="0.01" step="0.01" required></div><div class="field"><label>Payment reference (if paid)</label><input id="aRef"></div><div class="field full"><label>Type of Diagnosis</label><input id="aDiagnosis"></div><div class="field full"><label>Supporting documents (photo or PDF, can choose more than one)</label><input id="aDocs" type="file" multiple accept="image/*,application/pdf"></div><div class="field full"><label>Admission notes</label><textarea id="aNotes" rows="2"></textarea></div></div><div class="notice">New admission starts as PENDING. Record full deposit payment before activating the admission.</div><button class="btn primary" type="submit">Create Pending Admission</button></form>`)}
+function saveAdmission(e,residentId){e.preventDefault();let amount=Number(document.getElementById('aDeposit').value),fee=Number(document.getElementById('aFee').value);if(!(amount>0)||!(fee>=0))return alert('Enter a valid deposit and monthly fee.');let a={id:uid(),residentId,admissionDate:document.getElementById('aDate').value,monthlyFee:fee,depositAmount:amount,depositStatus:'pending',depositReference:document.getElementById('aRef').value.trim(),notes:document.getElementById('aNotes').value.trim(),diagnosis:document.getElementById('aDiagnosis').value.trim(),status:'pending',createdAt:new Date().toISOString()};state.admissions.unshift(a);let r=state.residents.find(x=>x.id===residentId);if(r)r.status='pending';save();log('ADMISSION_CREATED',a.id,r?.fullName||'');addDocs(a.id,document.getElementById('aDocs').files);document.getElementById('modalBack').classList.remove('show');showPage('admissions')}
 function viewAdmission(id){
  let a=state.admissions.find(x=>x.id===id);if(!a)return;
  let r=state.residents.find(x=>x.id===a.residentId)||{};
@@ -202,6 +202,7 @@ function viewAdmission(id){
  <p>Deposit required: <b>${money(a.depositAmount)}</b></p>
  <p>Deposit status: <span class="pill ${a.depositStatus==='paid'?'in':'pending'}">${esc(a.depositStatus||'pending')}</span></p>
  <p>Admission status: <span class="pill ${a.status==='active'?'in':a.status==='discharged'?'draft':'pending'}">${esc(a.status||'unknown')}</span></p>
+ ${docsSection(a)}
  ${a.status==='discharged'?`<hr><h4>Discharge & Refund</h4>
  <p>Discharge date: <b>${esc(a.dischargeDate||'—')}</b></p>
  <p>Current month's fee paid: <b>${a.currentMonthFeePaid===true?'Yes':a.currentMonthFeePaid===false?'No':'—'}</b></p>
@@ -446,8 +447,73 @@ function settingsPage(){return `${header("Settings","Profile, app preferences, o
 function saveSettings(){state.settings.ownerName=document.getElementById("ownerName").value.trim()||"Owner";state.settings.role=document.getElementById("role").value;state.settings.theme=document.getElementById("theme").value;document.documentElement.dataset.theme=state.settings.theme;save();log("PROFILE_SETTINGS_UPDATED","profile");alert("Preferences saved.")}
 function saveOpening(){let m=document.getElementById("openingMonth").value,v=Number(document.getElementById("openingAmount").value);if(!m||!Number.isFinite(v))return alert("Enter a month and opening balance.");state.openingBalances[m]=v;log("OPENING_BALANCE_ADJUSTED",m,money(v));alert("Opening balance saved.");render()}
 function saveSupabaseConfig(){localStorage.setItem("rpd_sb_url",document.getElementById("sbUrl").value.trim());localStorage.setItem("rpd_sb_key",document.getElementById("sbKey").value.trim());alert("Connection details saved locally. Database connection is not active until Supabase setup is completed.");}
-function exportBackup(){download(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),"RPD_Full_Backup_"+today()+".json")}
-function restoreBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let s=JSON.parse(r.result);if(!s.transactions||!s.categories)throw Error();if(!confirm("Replace current local data with this backup? Download a backup first."))return;state=s;save();log("BACKUP_RESTORED","full backup");alert("Backup restored.");render()}catch(err){alert("Invalid RPD backup file.")}};r.readAsText(f)}
+/* Build 0.4.11: admission diagnosis and supporting documents (files kept in IndexedDB) */
+const DOC_MAX=10*1024*1024;
+function docsDB(){return new Promise((ok,no)=>{const q=indexedDB.open("rpd_hub_documents",1);q.onupgradeneeded=()=>q.result.createObjectStore("docs",{keyPath:"id"});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}
+async function docsRun(mode,work){const db=await docsDB();return new Promise((ok,no)=>{const tx=db.transaction("docs",mode),req=work(tx.objectStore("docs"));tx.oncomplete=()=>{db.close();ok(req&&req.result)};tx.onerror=tx.onabort=()=>{db.close();no(tx.error)}})}
+const docsAll=async()=>await docsRun("readonly",s=>s.getAll())||[];
+async function addDocs(admissionId,files){
+ const list=[...files];if(!list.length)return 0;
+ const big=list.filter(f=>f.size>DOC_MAX),good=list.filter(f=>f.size<=DOC_MAX);
+ if(big.length)alert("Not saved (over 10 MB): "+big.map(f=>f.name).join(", "));
+ if(!good.length)return 0;
+ try{
+  const rows=[];
+  for(const f of good)rows.push({id:uid(),admissionId,name:f.name,type:f.type,size:f.size,addedAt:new Date().toISOString(),data:await f.arrayBuffer()});
+  await docsRun("readwrite",s=>{rows.forEach(r=>s.put(r))});
+  navigator.storage?.persist?.();
+  log("DOCUMENT_ADDED",admissionId,rows.length+" file(s)");
+  return rows.length;
+ }catch(err){alert("Documents could not be saved on this device. Please try again.");return 0}
+}
+async function showDocs(admissionId){
+ let rows;
+ try{rows=(await docsAll()).filter(d=>d.admissionId===admissionId)}catch(err){rows=null}
+ const box=document.getElementById("docList");if(!box||box.dataset.id!==admissionId)return;
+ if(!rows){box.textContent="Documents cannot be read on this device.";return}
+ box.innerHTML=rows.length?rows.map(d=>`<div class="panel" style="padding:10px;margin:8px 0"><p style="overflow-wrap:anywhere">${esc(d.name)} · ${(d.size/1024).toFixed(0)} KB</p><button class="btn sm" onclick="openDoc('${d.id}')">View</button> <button class="btn sm" onclick="removeDoc('${d.id}','${admissionId}')">Remove</button></div>`).join(""):'<p class="muted">No documents yet.</p>';
+}
+let docURL=null;
+async function openDoc(id){
+ const d=await docsRun("readonly",s=>s.get(id));if(!d)return;
+ if(docURL)URL.revokeObjectURL(docURL);
+ /* only images and PDFs are shown in the app; anything else is download-only */
+ const image=/^image\/(jpeg|png|gif|webp|heic|heif)$/.test(d.type),pdf=d.type==="application/pdf";
+ docURL=URL.createObjectURL(new Blob([d.data],{type:image||pdf?d.type:"application/octet-stream"}));
+ openModal("Supporting document",`<p style="overflow-wrap:anywhere">${esc(d.name)}</p>${image?`<img src="${docURL}" style="max-width:100%">`:""}<p><a class="btn" href="${docURL}" ${pdf?'target="_blank"':`download="${esc(d.name)}"`}>${pdf?"Open PDF":"Save file"}</a> <button class="btn" onclick="viewAdmission('${d.admissionId}')">Back</button></p>`);
+}
+async function removeDoc(id,admissionId){
+ if(!confirm("Remove this document? This cannot be undone."))return;
+ await docsRun("readwrite",s=>s.delete(id));log("DOCUMENT_REMOVED",admissionId,"1 file");showDocs(admissionId);
+}
+async function moreDocs(admissionId,input){await addDocs(admissionId,input.files);input.value="";showDocs(admissionId)}
+function saveDiagnosis(admissionId){
+ const a=state.admissions.find(x=>x.id===admissionId);if(!a)return;
+ a.diagnosis=document.getElementById("vDiagnosis").value.trim();save();log("DIAGNOSIS_UPDATED",admissionId);alert("Diagnosis saved.");
+}
+function docsSection(a){
+ setTimeout(()=>showDocs(a.id),0);
+ return `<hr><div class="field"><label>Type of Diagnosis</label><input id="vDiagnosis" value="${esc(a.diagnosis||"")}"></div><button class="btn" onclick="saveDiagnosis('${a.id}')">Save Diagnosis</button><h4>Supporting Documents</h4><div id="docList" data-id="${a.id}">Loading…</div><div class="field"><label>Add documents (photo or PDF)</label><input type="file" multiple accept="image/*,application/pdf" onchange="moreDocs('${a.id}',this)"></div>`;
+}
+const toBase64=buf=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result.split(",")[1]||"");r.readAsDataURL(new Blob([buf]))});
+const fromBase64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)).buffer;
+async function exportBackup(){
+ let documents;
+ try{documents=await Promise.all((await docsAll()).map(async d=>({...d,data:await toBase64(d.data)})))}
+ catch(err){return alert("Backup stopped: supporting documents could not be read.")}
+ download(new Blob([JSON.stringify({...state,documents},null,2)],{type:"application/json"}),"RPD_Full_Backup_"+today()+".json");
+}
+function restoreBackup(e){
+ const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=async()=>{try{
+  const s=JSON.parse(r.result);if(!s.transactions||!s.categories)throw Error();
+  if(!confirm("Replace current local data with this backup? Download a backup first."))return;
+  const documents=s.documents;delete s.documents;
+  if(Array.isArray(documents)){const rows=documents.map(d=>({...d,data:fromBase64(d.data)}));await docsRun("readwrite",st=>{st.clear();rows.forEach(x=>st.put(x))})}
+  state=s;state.residents||=[];state.admissions||=[];save();log("BACKUP_RESTORED","full backup");alert("Backup restored.");render();
+ }catch(err){alert("Invalid RPD backup file.")}};
+ r.readAsText(f);
+}
 function previewReceipt(id,i){let t=state.transactions.find(x=>x.id===id),r=t?.receipts?.[i];if(!r)return;openModal("Receipt preview",r.type==="application/pdf"?`<p>PDF receipt: ${esc(r.name)}</p><a href="${r.data}" target="_blank">Open PDF</a>`:`<img src="${r.data}" style="max-width:100%;max-height:70vh;display:block;margin:auto"><div class="actions" style="margin-top:12px"><button class="btn" onclick="downloadReceiptPDF('${id}',${i})">Create PDF copy</button><button class="btn" onclick="downloadReceipt('${id}',${i})">Download original</button></div>`)}
 function downloadReceiptPDF(id,i){let t=state.transactions.find(x=>x.id===id),r=t?.receipts?.[i];if(!r||!window.jspdf)return alert("PDF library unavailable.");let doc=new jspdf.jsPDF();let img=new Image();img.onload=()=>{let canvas=document.createElement("canvas");canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;canvas.getContext("2d").drawImage(img,0,0);let data=canvas.toDataURL("image/jpeg",0.92);let w=190,h=img.height*w/img.width;if(h>270){h=270;w=img.width*h/img.height}doc.addImage(data,"JPEG",10,10,w,h);doc.save((r.name||"receipt").replace(/\.[^.]+$/,"")+"_scanned-copy.pdf")};img.onerror=()=>alert("Could not convert this image. Download the original instead.");img.src=r.data}
 function downloadReceipt(id,i){let t=state.transactions.find(x=>x.id===id),r=t?.receipts?.[i];if(!r)return;let a=document.createElement("a");a.href=r.data;a.download=r.name;a.click()}

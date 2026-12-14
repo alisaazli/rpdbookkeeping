@@ -1,0 +1,7 @@
+RPD HUB - BUILD 0.4.11 NOTES
+Based on Build 0.4.10.
+- Admissions (including re-admission): Type of Diagnosis (free text, optional) and multiple supporting documents (photo/PDF, max 10 MB each).
+- Diagnosis and documents can also be added or changed from Admission Details.
+- Documents are stored in this browser (IndexedDB). JSON backup/restore now includes them.
+- Still a local prototype: no login or secure database. Do not enter real resident or medical data.
+- Tested in a desktop headless browser only; not yet tested on iPhone.
