@@ -1,5 +1,9 @@
 # Changelog
 
+## Build 0.4.19
+
+- Settings button now shows a profile icon (the old gear looked like a light-mode sun).
+
 ## Build 0.4.18 — Berry design and fee reminder
 
 - New Berry look: header, bottom bar with centre + button, welcome heading, balance card, round shortcuts.
