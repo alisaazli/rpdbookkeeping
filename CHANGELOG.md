@@ -1,5 +1,12 @@
 # Changelog
 
+## Build 0.4.20
+
+- Phone number is kept for next of kin only.
+- Edit resident details and monthly fee (Owner and Admin).
+- Clearer fee flow: fee button only for active admissions; paid months are marked.
+- Fee reminder opens WhatsApp directly, without leaving a blank page.
+
 ## Build 0.4.19
 
 - Settings button now shows a profile icon (the old gear looked like a light-mode sun).
