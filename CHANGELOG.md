@@ -1,5 +1,13 @@
 # Changelog
 
+## Build 0.4.18 — Berry design and fee reminder
+
+- New Berry look: header, bottom bar with centre + button, welcome heading, balance card, round shortcuts.
+- Spending by category is now a donut chart.
+- Unpaid fees card (Owner and Admin) with a WhatsApp reminder to next of kin; the message can be edited before sending.
+- Admin: + opens Add Resident; Record fee shortcut.
+- Stored data is unchanged.
+
 ## Build 0.4.7 — Refund visibility and payment completion
 
 - Admission Details displays discharge date, current-month fee-paid selection, refund amount, refund status, amount still due, and refund payment details when present.
