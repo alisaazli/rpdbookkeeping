@@ -1,5 +1,12 @@
 # Changelog
 
+## Build 0.5.0 — Login
+
+- Sign-in with Supabase Auth; role (Owner/Admin/Staff/Viewer) is read from the profiles table.
+- Forgot password and set-new-password screens.
+- Role selector is locked while signed in; Sign out in Settings.
+- Records are still stored on this device (not yet in the database).
+
 ## Build 0.4.20
 
 - Phone number is kept for next of kin only.
