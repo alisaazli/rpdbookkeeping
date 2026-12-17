@@ -1,5 +1,14 @@
 # Changelog
 
+## Build 0.6.0 — Database
+
+- Transactions, receipts, transfer slips and categories are stored in Supabase.
+- Staff: Add expense + receipt, My submissions (Pending / Approved / Rejected with reason).
+- Owner: Approve (with optional transfer slip) or Reject (reason required); trash and restore sync to the database.
+- Opening balance is stored on the main bank account.
+- Storage panel (backup/restore) is Owner-only. Excel Buku Tunai has a Slip column.
+- Residents, fees and deposits are still stored on this device only.
+
 ## Build 0.5.4
 
 - Per-account setting profiles.can_download: when false, Reports export (CSV/Excel/PDF/Print), backup button and JSON backup are hidden/blocked.
