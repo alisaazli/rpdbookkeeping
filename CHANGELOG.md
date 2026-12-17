@@ -1,5 +1,13 @@
 # Changelog
 
+## Build 0.6.2
+
+- Transaction details: "Add receipt" sits under Receipts and "Add transfer slip" under Transfer slip.
+
+## Build 0.6.1
+
+- Receipt upload: choose from Photos or Files, plus a separate "Take photo" button (iPhone no longer forces the camera).
+
 ## Build 0.6.0 — Database
 
 - Transactions, receipts, transfer slips and categories are stored in Supabase.
