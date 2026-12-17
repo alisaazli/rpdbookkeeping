@@ -1,5 +1,9 @@
 # Changelog
 
+## Build 0.6.3
+
+- Settings shows the app version and the signed-in user.
+
 ## Build 0.6.2
 
 - Transaction details: "Add receipt" sits under Receipts and "Add transfer slip" under Transfer slip.
