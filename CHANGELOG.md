@@ -1,5 +1,18 @@
 # Changelog
 
+## Build 0.5.4
+
+- Per-account setting profiles.can_download: when false, Reports export (CSV/Excel/PDF/Print), backup button and JSON backup are hidden/blocked.
+
+## Build 0.5.3
+
+- Viewer role (auditor): no Residents, no add/approve/trash pages, no backup/restore or connection settings, no Edit/Trash in History. Can view Home, History, Reports, receipts and download Excel/PDF.
+- Edit/Trash in History shown to Owner only.
+
+## Build 0.5.2
+
+- Excel export: new "Buku Tunai" sheet (Cash In, Cash Out, running balance, opening/closing, receipt Ya/Tidak) replaces the Transactions sheet. Balance columns are hidden for accounts that cannot see the balance.
+
 ## Build 0.5.1
 
 - Per-account setting (profiles.can_see_balance): accounts set to false do not see closing/opening balance on Home or the opening balance form in Settings.
