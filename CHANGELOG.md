@@ -1,5 +1,9 @@
 # Changelog
 
+## Build 0.6.4
+
+- Removed the extra Take photo button; iPhone already offers Photo Library / Take Photo / Choose Files.
+
 ## Build 0.6.3
 
 - Settings shows the app version and the signed-in user.
