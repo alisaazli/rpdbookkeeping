@@ -1,5 +1,9 @@
 # Changelog
 
+## Build 0.5.1
+
+- Per-account setting (profiles.can_see_balance): accounts set to false do not see closing/opening balance on Home or the opening balance form in Settings.
+
 ## Build 0.5.0 — Login
 
 - Sign-in with Supabase Auth; role (Owner/Admin/Staff/Viewer) is read from the profiles table.
