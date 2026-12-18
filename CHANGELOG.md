@@ -1,5 +1,11 @@
 # Changelog
 
+## Build 0.8.2
+
+- New Pending Refund box on Admissions (count and total RM; tap to list only those residents).
+- Box "Pending" renamed Pending Admission.
+- Removed the Belanja button from Duit poket (Duit masuk and Lebihan dipulangkan remain).
+
 ## Build 0.8.1
 
 - Fix: deposit payment now follows the database order (deposit record first, status set by the database), so Record Deposit works.
