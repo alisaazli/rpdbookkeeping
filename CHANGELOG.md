@@ -1,5 +1,10 @@
 # Changelog
 
+## Build 0.8.1
+
+- Fix: deposit payment now follows the database order (deposit record first, status set by the database), so Record Deposit works.
+- Fix: discharge with refund paid follows the same order.
+
 ## Build 0.8.0
 
 - Residents, next of kin, admissions, deposits, refunds and monthly fees now saved in Supabase (Owner/Admin write, Auditor read, Staff no access).
