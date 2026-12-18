@@ -1,5 +1,22 @@
 # Changelog
 
+## Build 0.7.5
+
+- Settings: "Clear resident test data" button (owner, test use only).
+
+## Build 0.7.4
+
+- Paid from option label simplified.
+
+## Build 0.7.3
+
+- Paid from now defaults to Own money (claim back); petty cash is the second choice.
+
+## Build 0.7.2
+
+- Staff and Admin with a wallet can choose Petty cash or Own money (claim back) per expense.
+- Approvals and details show Paid from.
+
 ## Build 0.7.1
 
 - Settings: Change password (asks for the current password first, no email needed).
