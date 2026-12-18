@@ -1,5 +1,12 @@
 # Changelog
 
+## Build 0.8.0
+
+- Residents, next of kin, admissions, deposits, refunds and monthly fees now saved in Supabase (Owner/Admin write, Auditor read, Staff no access).
+- Deposit, fee and refund entries create real Cashbook entries (Admin entries wait for Owner approval).
+- New pocket money ledger per resident (Duit masuk, Belanja, Lebihan dipulangkan). Duit masuk also records Cash In in the Bank book.
+- Admission documents are still stored on this device only (next update).
+
 ## Build 0.7.5
 
 - Settings: "Clear resident test data" button (owner, test use only).

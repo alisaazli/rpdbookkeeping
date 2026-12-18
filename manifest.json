@@ -2,7 +2,7 @@
   "name": "RPD Hub | RPD Management System",
   "short_name": "RPD Hub",
   "description": "Management system for Rumah Penjagaan Damai",
-  "start_url": "./index.html?v=0705",
+  "start_url": "./index.html?v=0800",
   "scope": "./",
   "display": "standalone",
   "background_color": "#F8F4FF",
