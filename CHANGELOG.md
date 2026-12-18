@@ -1,5 +1,11 @@
 # Changelog
 
+## Build 0.7.0
+
+- Petty cash wallets: Top-up with slip, Paid from, wallet balance and book, Excel sheet per wallet.
+- Bank balance now excludes wallet spending and subtracts top-ups.
+- Admin with a wallet can submit expenses (Pending).
+
 ## Build 0.6.4
 
 - Removed the extra Take photo button; iPhone already offers Photo Library / Take Photo / Choose Files.
