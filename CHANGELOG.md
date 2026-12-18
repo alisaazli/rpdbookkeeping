@@ -1,5 +1,10 @@
 # Changelog
 
+## Build 0.7.1
+
+- Settings: Change password (asks for the current password first, no email needed).
+- Wallet "Book" button renamed to History.
+
 ## Build 0.7.0
 
 - Petty cash wallets: Top-up with slip, Paid from, wallet balance and book, Excel sheet per wallet.
